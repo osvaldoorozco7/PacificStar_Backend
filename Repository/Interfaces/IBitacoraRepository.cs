@@ -13,5 +13,12 @@ namespace PacificStarBackend.Repository.Interfaces
         Task UpdateAsync(Bitacora bitacora);
 
         Task DeleteAsync(int id);
+        Task<(List<Bitacora> Items, int TotalItems)> GetBitacorasAsync(
+            DateTime? fechaInicio,
+            DateTime? fechaFin,
+            int? numeroUnidad,
+            int page,
+            int pageSize
+        );
     }
 }

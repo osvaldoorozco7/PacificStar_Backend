@@ -55,5 +55,48 @@ namespace PacificStarBackend.Repository
 
             await _context.SaveChangesAsync();
         }
+
+        public async Task<(List<Bitacora> Items, int TotalItems)> GetBitacorasAsync(DateTime? fechaInicio, DateTime? fechaFin, int? numeroUnidad, int page, int pageSize)
+        {
+            var query = _context.Bitacoras
+                .AsNoTracking()
+                .AsQueryable();
+
+            // Filtrar por fecha inicial
+            if (fechaInicio.HasValue)
+            {
+                query = query.Where(b =>
+                    b.Fecha >= fechaInicio.Value.Date);
+            }
+
+            // Filtrar por fecha final, incluyendo todo ese día
+            if (fechaFin.HasValue)
+            {
+                var fechaFinalExclusiva = fechaFin.Value.Date.AddDays(1);
+
+                query = query.Where(b =>
+                    b.Fecha < fechaFinalExclusiva);
+            }
+
+            // Filtrar por número de unidad
+            if (numeroUnidad.HasValue)
+            {
+                query = query.Where(b =>
+                    b.NumeroUnidad == numeroUnidad.Value);
+            }
+
+            // Obtener el total después de aplicar los filtros
+            var totalItems = await query.CountAsync();
+
+            // Obtener únicamente los registros de la página solicitada
+            var items = await query
+                .OrderByDescending(b => b.Fecha)
+                .ThenByDescending(b => b.Id)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            return (items, totalItems);
+        }
     }
 }

@@ -36,8 +36,10 @@ namespace PacificStarBackend.Repository
         public async Task<bool> AgregarServicioAsync(ServicioMotor servicio)
         {
             var unidad = await _context.Unidades.FirstOrDefaultAsync(u => u.NumeroUnidad == servicio.NumeroUnidad);
+            
             if (unidad == null)
                 return false;
+
             unidad.UltimoServicio = servicio.HorasServicio;
             unidad.FechaUltimoServicio = servicio.FechaServicio;
             await _context.SaveChangesAsync();

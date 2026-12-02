@@ -19,9 +19,28 @@ namespace PacificStarBackend.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Get()
+        [HttpGet]
+        public async Task<IActionResult> Get([FromQuery] DateTime? fechaInicio, [FromQuery] DateTime? fechaFin, [FromQuery] int? numeroUnidad, [FromQuery] int page = 1, [FromQuery] int pageSize = 50)
         {
-            return Ok(await _service.ObtenerTodas());
+            // Validar paginación
+            if (page < 1)
+                page = 1;
+
+            if (pageSize < 1)
+                pageSize = 50;
+
+            if (pageSize > 100)
+                pageSize = 100;
+
+            var resultado = await _service.ObtenerPaginadas(
+                fechaInicio,
+                fechaFin,
+                numeroUnidad,
+                page,
+                pageSize
+            );
+
+            return Ok(resultado);
         }
 
         [HttpGet("{id}")]

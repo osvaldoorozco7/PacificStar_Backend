@@ -14,5 +14,6 @@ namespace PacificStarBackend.Service
         Task<bool> Actualizar(int id, Bitacora bitacora);
 
         Task<bool> Eliminar(int id);
+        Task<PaginacionResponse<Bitacora>> ObtenerPaginadas(DateTime? fechaInicio, DateTime? fechaFin, int? numeroUnidad, int page, int pageSize);
     }
 }

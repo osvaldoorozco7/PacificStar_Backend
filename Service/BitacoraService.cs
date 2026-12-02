@@ -71,5 +71,29 @@ namespace PacificStarBackend.Service
 
             return true;
         }
+
+        public async Task<PaginacionResponse<Bitacora>> ObtenerPaginadas(DateTime? fechaInicio, DateTime? fechaFin, int? numeroUnidad, int page, int pageSize)
+        {
+            var resultado = await _repository.GetBitacorasAsync(
+                fechaInicio,
+                fechaFin,
+                numeroUnidad,
+                page,
+                pageSize
+            );
+
+            var totalPages = (int)Math.Ceiling(
+                (double)resultado.TotalItems / pageSize
+            );
+
+            return new PaginacionResponse<Bitacora>
+            {
+                Items = resultado.Items,
+                TotalItems = resultado.TotalItems,
+                Page = page,
+                PageSize = pageSize,
+                TotalPages = totalPages
+            };
+        }
     }
 }

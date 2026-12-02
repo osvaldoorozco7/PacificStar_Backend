@@ -12,8 +12,8 @@ using PacificStarBackend.Data;
 namespace PacificStarBackend.Migrations
 {
     [DbContext(typeof(PacificStarDbContext))]
-    [Migration("20260820145350_RemoveIdentityFromUnidad")]
-    partial class RemoveIdentityFromUnidad
+    [Migration("20261128182357_AddServicioId")]
+    partial class AddServicioId
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,6 +24,32 @@ namespace PacificStarBackend.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("PacificStarBackend.DTO.ServicioMotor", b =>
+                {
+                    b.Property<int>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("servicio_id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id"));
+
+                    b.Property<DateOnly>("FechaServicio")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha_servicio");
+
+                    b.Property<int>("HorasServicio")
+                        .HasColumnType("int")
+                        .HasColumnName("horas_motor");
+
+                    b.Property<int>("NumeroUnidad")
+                        .HasColumnType("int")
+                        .HasColumnName("unidad_id");
+
+                    b.HasKey("id");
+
+                    b.ToTable("servicios", (string)null);
+                });
 
             modelBuilder.Entity("PacificStarBackend.Models.Bitacora", b =>
                 {
@@ -39,6 +65,10 @@ namespace PacificStarBackend.Migrations
                     b.Property<DateTime>("HoraEncendido")
                         .HasColumnType("datetime2")
                         .HasColumnName("hora_encendido");
+
+                    b.Property<int>("HorasMotor")
+                        .HasColumnType("int")
+                        .HasColumnName("horas_motor");
 
                     b.Property<decimal>("NivelCombustible")
                         .HasPrecision(5, 2)
@@ -76,6 +106,10 @@ namespace PacificStarBackend.Migrations
                         .HasColumnType("bit")
                         .HasColumnName("active");
 
+                    b.Property<DateOnly?>("FechaUltimoServicio")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha_servicio");
+
                     b.Property<int?>("HorasMotor")
                         .HasColumnType("int")
                         .HasColumnName("horas_motor");
@@ -83,6 +117,10 @@ namespace PacificStarBackend.Migrations
                     b.Property<string>("Modelo")
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("modelo");
+
+                    b.Property<int?>("UltimoServicio")
+                        .HasColumnType("int")
+                        .HasColumnName("ultimo_servicio");
 
                     b.HasKey("NumeroUnidad");
 

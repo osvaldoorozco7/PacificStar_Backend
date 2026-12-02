@@ -1,4 +1,5 @@
-﻿ using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using PacificStarBackend.DTO;
 using PacificStarBackend.Models;
 
 namespace PacificStarBackend.Data
@@ -13,6 +14,8 @@ namespace PacificStarBackend.Data
         public DbSet<Unidad> Unidades { get; set; }
 
         public DbSet<Bitacora> Bitacoras { get; set; }
+
+        public DbSet<ServicioMotor> ServiciosMotor { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -78,6 +81,26 @@ namespace PacificStarBackend.Data
                 entity.HasOne(b => b.Unidad)
                     .WithMany(u => u.Bitacoras)
                     .HasForeignKey(b => b.NumeroUnidad);
+            });
+
+            modelBuilder.Entity<ServicioMotor>(entity =>
+            {
+                entity.HasKey(s => s.id);
+
+                entity.ToTable("servicios");
+
+                entity.Property(s => s.id)
+                .HasColumnName("servicio_id");
+
+                entity.Property(s => s.NumeroUnidad)
+                .HasColumnName("unidad_id")
+                .ValueGeneratedNever();
+
+                entity.Property(s => s.HorasServicio)
+                .HasColumnName("horas_motor");
+
+                entity.Property(s => s.FechaServicio)
+                .HasColumnName("fecha_servicio");
             });
         }
     }
